@@ -73,7 +73,8 @@ class MyHandler implements ObserverInterface
 
 ## Designed for Byte8 Ledger — and your code too
 
-This event is the integration point [Byte8 Ledger](https://byte8.io/ledger)
+This event is the integration point Byte8 Ledger ([Sage](https://byte8.io/products/sage-accounting),
+[Xero](https://byte8.io/products/xero), [FreeAgent](https://byte8.io/products/freeagent))
 will use to push validated B2B customers into Sage / Xero / FreeAgent.
 The event hook is in v0.1 because shipping it later would force a
 migration. If you build a similar integration, this is your hook.

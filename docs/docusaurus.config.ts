@@ -141,7 +141,9 @@ const config: Config = {
           title: 'Byte8',
           items: [
             { label: 'byte8.io', href: 'https://byte8.io' },
-            { label: 'Byte8 Ledger (Sage / Xero sync)', href: 'https://byte8.io/ledger' },
+            { label: 'Byte8 Ledger: Sage', href: 'https://byte8.io/products/sage-accounting' },
+            { label: 'Byte8 Ledger: Xero', href: 'https://byte8.io/products/xero' },
+            { label: 'Byte8 Ledger: FreeAgent', href: 'https://byte8.io/products/freeagent' },
             { label: 'Contact', href: 'mailto:helo@byte8.io' },
           ],
         },

@@ -46,7 +46,7 @@ export default function Home(): React.ReactElement {
               <Link className="button button--primary button--lg" to="/docs/getting-started/quick-start">
                 Get started in 5 minutes
               </Link>
-              <Link className="button button--secondary button--lg" to="/docs/intro">
+              <Link className="button button--secondary button--lg" to="/docs">
                 Read the docs
               </Link>
             </div>

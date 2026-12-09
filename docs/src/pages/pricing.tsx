@@ -18,8 +18,10 @@ export default function Pricing(): React.ReactElement {
             <p className={styles.heroSubtitle}>
               Byte8 VAT Validator is MIT-licensed and free on the Magento Marketplace
               + here on GitHub. Our paying product is{' '}
-              <Link to="https://byte8.io/ledger">Byte8 Ledger</Link> — the
-              Sage / Xero / FreeAgent sync. If you grow into needing that, great.
+              Byte8 Ledger — the 
+              <Link to="https://byte8.io/products/sage-accounting">Sage</Link> / 
+              <Link to="https://byte8.io/products/xero">Xero</Link> / 
+              <Link to="https://byte8.io/products/freeagent">FreeAgent</Link> sync. If you grow into needing that, great.
               If not, keep using the validator forever — no expiring trial, no
               feature gating, no upsell tricks.
             </p>
@@ -27,8 +29,8 @@ export default function Pricing(): React.ReactElement {
               <Link className="button button--primary button--lg" to="/docs/getting-started/quick-start">
                 Install it
               </Link>
-              <Link className="button button--secondary button--lg" to="https://byte8.io/ledger">
-                See Byte8 Ledger
+              <Link className="button button--secondary button--lg" to="https://byte8.io/products">
+                See the accounting connectors
               </Link>
             </div>
           </div>

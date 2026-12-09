@@ -71,4 +71,5 @@ If you're building a headless storefront, the
   domestic Finanzamt identifier with no public lookup API — only
   syntactic validation per Bundesland is possible. Out of scope.
 - **Not** a billing / invoicing module. For invoice sync to Sage / Xero,
-  see [Byte8 Ledger](https://byte8.io/ledger).
+  see Byte8 Ledger for [Sage](https://byte8.io/products/sage-accounting), [Xero](https://byte8.io/products/xero) or
+  [FreeAgent](https://byte8.io/products/freeagent).
