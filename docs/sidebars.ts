@@ -58,6 +58,7 @@ const sidebars: SidebarsConfig = {
         'advanced/async-queue',
         'advanced/cli',
         'advanced/events',
+        'advanced/vatlas',
         'advanced/privacy-gdpr',
         'advanced/troubleshooting',
       ],

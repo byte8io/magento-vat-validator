@@ -59,6 +59,16 @@ customer types, no extra JS dependencies (Alpine + Tailwind only).
 composer require byte8/module-vat-validator-hyva
 ```
 
+### Countries we don't cover: Vatlas
+
+For numbers this module can't check (countries outside the EU, UK and
+Switzerland, or when VIES, HMRC or the UID-Register don't answer), install
+**[vatlas/magento-module](https://github.com/vatlas-dev/magento-module)** from
+[Vatlas](https://vatlas.dev) and turn on **Ask a Fallback Resolver** (from
+1.2.0). Vatlas fills in the company name and address; the number stays
+unvalidated and the customer group doesn't change. Vatlas is a separate
+service with its own API key. Setup: [Works with Vatlas](https://docs.byte8.io/vat/docs/advanced/vatlas).
+
 ## Requirements
 
 - Magento 2.4.x

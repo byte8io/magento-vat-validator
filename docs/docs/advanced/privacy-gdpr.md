@@ -17,6 +17,12 @@ before installing on a production store.
 | UK HMRC | Buyer's VAT number; your VAT number (if configured) | HMRC `api.service.hmrc.gov.uk` |
 | Swiss UID-Register | Buyer's UID (CHE prefix + 9 digits) | BFS `uid-wse.admin.ch` |
 
+If you turn on **Ask a Fallback Resolver** (off by default, from 1.2.0), numbers
+this module could not check are also passed to whichever module answers the
+fallback event, and that module may send them to its own service. With the
+[Vatlas module](./vatlas.md), the buyer's country code and VAT number go to
+Vatlas. List it in your privacy policy too.
+
 Both VIES and HMRC may return the buyer's company **name** and registered
 **address**. We persist these in `byte8_vat_validator_log` only when
 "Persist Validations to DB" is enabled.
