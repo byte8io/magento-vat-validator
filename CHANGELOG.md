@@ -5,6 +5,13 @@ All notable changes to `byte8/module-vat-validator` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.2](https://github.com/byte8io/magento-vat-validator/compare/v1.2.1...v1.2.2) (2026-12-09)
+
+
+### Documentation
+
+* fix dead byte8.io/ledger and intro links ([99ec66f](https://github.com/byte8io/magento-vat-validator/commit/99ec66fd36c834922b8da9392dd512cf9cd760ee))
+
 ## [1.2.1](https://github.com/byte8io/magento-vat-validator/compare/v1.2.0...v1.2.1) (2026-12-09)
 
 
