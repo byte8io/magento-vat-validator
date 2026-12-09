@@ -23,6 +23,7 @@
                 <cache_ttl_hours>24</cache_ttl_hours>
                 <requester_country/>
                 <requester_vat_number/>
+                <fallback_resolver>0</fallback_resolver>
             </general>
             <vies>
                 <enabled>1</enabled>

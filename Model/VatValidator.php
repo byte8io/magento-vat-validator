@@ -17,11 +17,16 @@ use Byte8\VatValidator\Model\Client\HmrcClient;
 use Byte8\VatValidator\Model\Client\UidCheClient;
 use Byte8\VatValidator\Model\Client\ViesClient;
 use Byte8\VatValidator\Model\Queue\RevalidationPublisher;
+use Magento\Framework\DataObject;
 use Magento\Framework\Event\ManagerInterface as EventManagerInterface;
 
 class VatValidator implements VatValidatorInterface
 {
     public const EVENT_VALIDATED = 'byte8_vat_validator_validated';
+    public const EVENT_RESOLVE_FALLBACK = 'vat_number_resolve_fallback';
+
+    public const FALLBACK_REASON_UNSUPPORTED_COUNTRY = 'unsupported_country';
+    public const FALLBACK_REASON_SOURCE_UNAVAILABLE = 'source_unavailable';
 
     public function __construct(
         private readonly Config $config,
@@ -66,6 +71,11 @@ class VatValidator implements VatValidatorInterface
             $result = $this->viesClient->validate($country, $number);
         } else {
             $result = $this->skipped($country, $number, sprintf('No validator available for country "%s"', $country));
+            $this->resolveFallback($result, self::FALLBACK_REASON_UNSUPPORTED_COUNTRY);
+        }
+
+        if ($result->getStatus() === ValidationResultInterface::STATUS_UNAVAILABLE) {
+            $this->resolveFallback($result, self::FALLBACK_REASON_SOURCE_UNAVAILABLE);
         }
 
         $this->cache->put($result);
@@ -98,6 +108,53 @@ class VatValidator implements VatValidatorInterface
         $this->publisher->publish($country, $number);
 
         return $this->skipped($country, $number, 'Revalidation queued');
+    }
+
+    /**
+     * Lets another module fill in the company when we could not check the number.
+     *
+     * Only the name and address are taken. The status, source and request identifier
+     * stay as they are: without a consultation number from an official service, the
+     * number is not validated. A resolver that throws is ignored, so it cannot break
+     * an address save or the checkout.
+     *
+     * @param ValidationResultInterface $result
+     * @param string $reason
+     * @return void
+     */
+    private function resolveFallback(ValidationResultInterface $result, string $reason): void
+    {
+        if (!$this->config->isFallbackResolverEnabled() || !$result instanceof DataObject) {
+            return;
+        }
+
+        $transport = new DataObject(['resolved' => false]);
+        try {
+            $this->eventManager->dispatch(self::EVENT_RESOLVE_FALLBACK, [
+                'country_code' => $result->getCountryCode(),
+                'vat_number' => $result->getVatNumber(),
+                'reason' => $reason,
+                'store_id' => null,
+                'transport' => $transport,
+            ]);
+        } catch (\Throwable $e) {
+            return;
+        }
+
+        if (!$transport->getData('resolved')) {
+            return;
+        }
+
+        $result->addData([
+            'name' => $transport->getData('name'),
+            'address' => $transport->getData('address'),
+            'fallback_source' => $transport->getData('source'),
+            'message' => trim(sprintf(
+                '%s Company details from fallback resolver "%s", number not validated.',
+                (string) $result->getMessage(),
+                (string) $transport->getData('source')
+            )),
+        ]);
     }
 
     private function resultFromLog(ValidationLogInterface $log): ValidationResultInterface

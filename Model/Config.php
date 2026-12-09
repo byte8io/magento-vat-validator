@@ -22,6 +22,7 @@ class Config
     public const XML_CACHE_TTL_HOURS = 'byte8_vat_validator/general/cache_ttl_hours';
     public const XML_REQUESTER_COUNTRY = 'byte8_vat_validator/general/requester_country';
     public const XML_REQUESTER_VAT = 'byte8_vat_validator/general/requester_vat_number';
+    public const XML_FALLBACK_RESOLVER = 'byte8_vat_validator/general/fallback_resolver';
 
     public const XML_VIES_ENABLED = 'byte8_vat_validator/vies/enabled';
     public const XML_VIES_ENDPOINT = 'byte8_vat_validator/vies/endpoint';
@@ -52,6 +53,11 @@ class Config
     public function isEnabled(?int $storeId = null): bool
     {
         return $this->flag(self::XML_ENABLED, $storeId);
+    }
+
+    public function isFallbackResolverEnabled(?int $storeId = null): bool
+    {
+        return $this->flag(self::XML_FALLBACK_RESOLVER, $storeId);
     }
 
     public function validateOnCustomerSave(?int $storeId = null): bool

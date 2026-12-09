@@ -95,6 +95,15 @@
                     </depends>
                 </field>
 
+                <field id="fallback_resolver" translate="label comment" type="select" sortOrder="49" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Ask a Fallback Resolver</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When a country has no validator, or the upstream service does not answer, dispatch the vat_number_resolve_fallback event so another installed module can look the company up. Its name and address are shown, but the number stays unvalidated: only a consultation number from VIES, HMRC or UID makes it valid. The resolver may send the VAT number to its own service: check what it does with that data before turning this on.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
                 <field id="requester_country" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Requester Country Code</label>
                     <comment>Your own 2-letter ISO country code (e.g. GB, DE, IE). Sent to VIES so the response includes a legally-valid consultation number.</comment>

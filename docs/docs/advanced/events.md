@@ -77,3 +77,55 @@ This event is the integration point [Byte8 Ledger](https://byte8.io/ledger)
 will use to push validated B2B customers into Sage / Xero / FreeAgent.
 The event hook is in v0.1 because shipping it later would force a
 migration. If you build a similar integration, this is your hook.
+
+## `vat_number_resolve_fallback`
+
+Dispatched by `VatValidator::validate()` when the number could not be
+checked, if **Ask a Fallback Resolver** is enabled (off by default):
+
+- `unsupported_country`: no validator covers the country (anything
+  outside the EU, XI, GB and CH).
+- `source_unavailable`: VIES, HMRC or UID did not answer.
+
+A resolver may send the country code and VAT number to its own service.
+Merchants should know where that data goes before turning the setting on.
+
+The event name has no vendor prefix on purpose. Any module can answer
+it, and any VAT module can dispatch it.
+
+| Key            | Type         | Content                                  |
+|----------------|--------------|------------------------------------------|
+| `country_code` | `string`     | Prefix of the number (`EL` for Greece)   |
+| `vat_number`   | `string`     | Number without its prefix                |
+| `reason`       | `string`     | `unsupported_country` or `source_unavailable` |
+| `store_id`     | `int\|null`  | Always `null` here: the current store    |
+| `transport`    | `DataObject` | Filled in by the resolver                |
+
+A resolver that finds the company sets `resolved` to `true` on the
+transport, along with `source`, `name` and `address` (one line). It
+can also set `street` (array), `postcode`, `city`, `address_country`
+and `status`. A resolver must leave the transport alone if `resolved`
+is already `true`. If it throws, the validator ignores it and goes on
+without company details.
+
+The validator copies `name` and `address` into the result and keeps
+its status (`skipped` or `unavailable`). Without a consultation number
+from an official service, the number is not validated, so it is not
+logged and the customer group does not change.
+
+```php
+public function execute(Observer $observer): void
+{
+    $transport = $observer->getEvent()->getData('transport');
+    if ($transport->getData('resolved')) {
+        return;
+    }
+    // look the number up, then:
+    $transport->addData([
+        'resolved' => true,
+        'source' => 'my_registry',
+        'name' => 'SODIMAS',
+        'address' => "11 RUE AMPERE, 26600 PONT-DE-L'ISERE, FR",
+    ]);
+}
+```
