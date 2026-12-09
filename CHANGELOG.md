@@ -52,13 +52,51 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 * migrate to docs.byte8.io/vat unified domain ([56c4590](https://github.com/byte8io/magento-vat-validator/commit/56c4590f44580918744eb2185d43b05ce03d59d0))
 
-## [Unreleased]
+## [1.0.0](https://github.com/byte8io/magento-vat-validator/releases/tag/v1.0.0) (2026-04-28)
 
-Targeting v0.2.0 once Phase 2 verification (live smoke tests against a
-real Magento sandbox + real VIES / HMRC / UID-CHE endpoints) is complete.
 
-### Added
+### ⚠ BREAKING CHANGES
 
+* UK HMRC checks use the "Check a UK VAT number" v2.0 API, which needs OAuth 2.0. Register your own application at the HMRC Developer Hub, subscribe it to that API, and set the Client ID and Client Secret under Stores > Configuration > Byte8 > VAT Number Validator > UK HMRC. Without them, GB numbers return `unavailable` and checkout carries on with full VAT.
+* Checkout reads stored results and queues a check on a miss, so the `byte8.vat.revalidate` queue consumer must run (`bin/magento queue:consumers:start byte8.vat.revalidate`).
+
+
+### Features
+
+* checkout no longer calls VIES, HMRC or the UID-Register: it reads the latest stored result within `cache_ttl_hours` (default 24) and queues a background check on a miss, on Magento's database queue (no RabbitMQ needed)
+* `validateCached` API and `GET /V1/byte8-vat-validator/lookup/:cc/:vn` REST route answering from stored results
+* HMRC OAuth 2.0 client credentials with cached bearer tokens; 401/403 reported separately from outages
+* storefront "verify VAT" button on registration, account edit and checkout (Luma)
+* VAT status column in the admin order grid and a VAT tab on the order page
+* format check before any lookup, so malformed numbers are caught without a network call
+* storefront notices for valid, invalid and unchecked numbers; admin saves stay silent
+* `connect_timeout` setting (default 1 s); request timeout lowered from 5 s to 2 s
+* validation log dedupes identical rows within 60 seconds
+
+
+### Changes
+
+* observers run on `customer_address_save_commit_after`, after the transaction commits
+* admin config moved to the shared `byte8` tab
+
+## 0.1.0 (2026-04-25)
+
+Initial release.
+
+
+### Features
+
+- EU VIES REST validation (no SOAP).
+- UK HMRC public lookup (no OAuth).
+- Auto-assign customer group by validation outcome (domestic /
+  intra-EU valid / invalid).
+- Per-request in-memory cache so a single checkout doesn't hit VIES
+  multiple times.
+- REST endpoint `GET /V1/byte8-vat-validator/validate/:cc/:vn`.
+- CLI `bin/magento byte8:vat:validate`.
+- Dedicated log file `var/log/vat_validator.log`.
+- `unavailable` upstream results never strip a customer's existing
+  group — guard against flaky VIES degrading active B2B customers.
 - **DB-backed validation log** (`byte8_vat_validator_log`) with admin grid,
   CSV / Excel XML export, and configurable retention defaulting to 10
   years to match `§147 AO`.
@@ -83,28 +121,3 @@ real Magento sandbox + real VIES / HMRC / UID-CHE endpoints) is complete.
 - **Privacy / GDPR section** in README covering Art. 6(1)(c) lawful
   basis, suggested privacy-policy copy, and data-subject erasure
   guidance.
-
-### Changed
-
-- `source` column on `byte8_vat_validator_log` widened from `varchar(8)`
-  to `varchar(16)` to accommodate `uid_che` plus headroom. Pre-v0.1.0
-  schema is not yet frozen — this is a free change. From v0.1.0 onwards,
-  any column change requires an UpgradeSchema patch.
-
-## [0.1.0] — Unreleased
-
-Initial release.
-
-### Added
-
-- EU VIES REST validation (no SOAP).
-- UK HMRC public lookup (no OAuth).
-- Auto-assign customer group by validation outcome (domestic /
-  intra-EU valid / invalid).
-- Per-request in-memory cache so a single checkout doesn't hit VIES
-  multiple times.
-- REST endpoint `GET /V1/byte8-vat-validator/validate/:cc/:vn`.
-- CLI `bin/magento byte8:vat:validate`.
-- Dedicated log file `var/log/vat_validator.log`.
-- `unavailable` upstream results never strip a customer's existing
-  group — guard against flaky VIES degrading active B2B customers.
