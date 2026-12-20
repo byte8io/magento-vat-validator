@@ -18,12 +18,13 @@
     "homepage": "https://byte8.io/integrations/vat-validator",
     "support": {
         "email": "helo@byte8.io",
-        "docs": "https://byte8.io/integrations/vat-validator"
+        "docs": "https://docs.byte8.io/vat/"
     },
     "authors": [
         {
             "name": "Byte8 Ltd",
-            "email": "helo@byte8.io"
+            "email": "helo@byte8.io",
+            "homepage": "https://byte8.io"
         }
     ],
     "require": {

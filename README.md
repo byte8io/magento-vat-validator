@@ -324,6 +324,14 @@ response process.
 - We do not transmit the buyer's name, email, or address to VIES /
   HMRC — only the country code + VAT number.
 
+## About
+
+Built and maintained by [Byte8](https://byte8.io), makers of monitoring,
+deployment and integration tools for Magento, Adobe Commerce and Mage-OS.
+
+- Product page: [byte8.io/integrations/vat-validator](https://byte8.io/integrations/vat-validator)
+- Documentation: [docs.byte8.io/vat](https://docs.byte8.io/vat/)
+
 ## License
 
 MIT — see [LICENSE.txt](LICENSE.txt).
