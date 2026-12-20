@@ -260,12 +260,17 @@ updated in-flight so totals recalculate before the order is placed.
 All validator activity is logged to `var/log/vat_validator.log`. In production,
 tail this file to monitor upstream availability and validation outcomes.
 
-## Upsell hook
+## Activation
 
-After install, merchants receive a follow-up email from Byte8 introducing
-**Byte8 Ledger**, which syncs validated B2B customers straight into
-**Sage** and **Xero**. Cross-sell copy lives in Byte8's email platform, not in
-this module.
+The module is free but needs a free activation key from
+[byte8.io/activate/vat-validator](https://byte8.io/activate/vat-validator).
+Paste it under **Stores › Configuration › Byte8 › VAT Number Validator ›
+Activation**. Without a key, the store falls back to Magento's native VAT
+handling.
+
+After you request a key, Byte8 sends one follow-up email introducing
+**Byte8 Ledger**, which syncs validated B2B customers into **Sage** and
+**Xero**.
 
 ## Privacy & GDPR
 
@@ -318,8 +323,10 @@ response process.
 
 ### What we do NOT do
 
-- We do not phone home. The module makes no calls to byte8.io or any
-  Byte8 endpoint.
+- We send no customer, order or VAT data to Byte8. The only call to Byte8
+  is the activation check: the `byte8/module-core` dependency sends the
+  activation key, the product ID and the store's hostname to
+  `api.byte8.io`, on first use and then at most once a day.
 - We do not log to any third-party telemetry / APM service.
 - We do not transmit the buyer's name, email, or address to VIES /
   HMRC — only the country code + VAT number.
